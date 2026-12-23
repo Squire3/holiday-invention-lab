@@ -1,0 +1,45 @@
+
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; }
+button, canvas, input { touch-action: manipulation; }
+button { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 720px) {
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  /* Compact header + tabs on every tab */
+  #root > div { padding: 6px 8px 8px !important; }
+  #root > div > h1 { font-size: 18px !important; line-height: 24px !important; margin: 0 !important; }
+  #root > div > p { display: none !important; }
+  #root > div > div:nth-of-type(1) { margin-top: 6px !important; }
+  #root > div > div:nth-of-type(1) > div { gap: 4px !important; margin-bottom: 0 !important; flex-wrap: nowrap !important; justify-content: space-between; }
+  #root > div > div:nth-of-type(1) button { font-size: 13px !important; padding: 6px 2px !important; white-space: nowrap; }
+  #root > div > div:nth-of-type(2) { margin-top: 14px !important; }
+
+  /* Pinball tab: everything fits on one phone screen, no scrolling */
+  body:has(#clockwork-pinball-simulator) { overflow: hidden; height: 100dvh; padding: 0 !important; }
+  body:has(#clockwork-pinball-simulator) #root { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100dvh !important; padding: 0 !important; margin: 0 !important; }
+  body:has(#clockwork-pinball-simulator) #root,
+  body:has(#clockwork-pinball-simulator) #root > div { height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+  body:has(#clockwork-pinball-simulator) #root > div { padding-top: calc(6px + env(safe-area-inset-top)) !important; padding-bottom: calc(6px + env(safe-area-inset-bottom)) !important; }
+  #root > div > div:nth-of-type(2):has(#clockwork-pinball-simulator) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  #clockwork-pinball-simulator { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  #clockwork-pinball-simulator > h2, #clockwork-pinball-simulator p[style*="margin: 12px 0px 0px"], #clockwork-pinball-simulator > div > p { display: none !important; }
+  #clockwork-pinball-simulator > div { flex: 1 1 auto; min-height: 0; margin-top: 0 !important; display: flex; flex-direction: column; }
+  #clockwork-pinball-simulator > div > div { flex: 1 1 auto; min-height: 0; display: flex !important; flex-direction: column; flex-wrap: nowrap !important; gap: 6px !important; }
+  #clockwork-pinball-simulator > div > div > div:nth-child(1) { flex: 1 1 auto !important; min-height: 0; max-width: none !important; width: 100%; gap: 6px !important; }
+  #clockwork-pinball-simulator > div > div > div:nth-child(2) { display: none !important; }
+  #clockwork-pinball-simulator canvas {
+    flex: 1 1 auto; min-height: 0;
+    height: auto !important; width: auto !important; max-width: 100% !important; max-height: 100% !important;
+    object-fit: contain;
+  }
+  #clockwork-pinball-simulator > div > div > div:nth-child(1) > div { flex: 0 0 auto; }
+}
+
+@media (max-width: 720px) {
+  #clockwork-pinball-simulator button { white-space: nowrap; font-size: 14px !important; padding: 0 2px !important; }
+  #clockwork-pinball-simulator > div > div > div:nth-child(1) > div:nth-child(3) > button { font-size: 16px !important; font-weight: 700; }
+}
+@media (max-width: 720px) {
+  #clockwork-pinball-simulator button { white-space: normal !important; line-height: 1.15; }
+}
