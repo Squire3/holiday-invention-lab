@@ -115,3 +115,88 @@ button { -webkit-tap-highlight-color: transparent; }
   .cw-hs-entry button { min-height: 34px !important; font-size: 14px !important; }
 }
 .cw-board-row canvas { margin-left: 0 !important; margin-right: 0 !important; }
+
+/* ---- Larger game (v20): slim left scoreboard, tight gap, bigger cabinet, bigger flipper buttons ---- */
+.cw-flip-btn { min-height: 68px !important; font-size: 19px !important; font-weight: 800 !important; padding: 0 10px !important; border-radius: 12px !important; }
+.cw-board-row { justify-content: flex-start !important; }
+
+@media (min-width: 721px) {
+  .cw-play-col { max-width: 860px !important; flex-basis: 680px !important; }
+  .cw-board-row { gap: 14px !important; }
+  .cw-board-row canvas { height: min(1160px, max(230px, 92vw)) !important; }
+  .cw-flip-btn { min-height: 72px !important; font-size: 20px !important; }
+}
+
+@media (max-width: 720px) {
+  body:has(#clockwork-pinball-simulator) #root > div {
+    padding: calc(2px + env(safe-area-inset-top)) 3px calc(3px + env(safe-area-inset-bottom)) 3px !important;
+  }
+  body:has(#clockwork-pinball-simulator) #root > div > h1 { font-size: 16px !important; line-height: 20px !important; }
+  body:has(#clockwork-pinball-simulator) #root > div > div:nth-of-type(2) { margin-top: 6px !important; }
+  #clockwork-pinball-simulator > div > div > div:nth-child(1) { gap: 4px !important; }
+  /* compact HUD */
+  .cw-play-col > div:nth-child(1) > div { padding: 1px 4px !important; display: flex; align-items: baseline; justify-content: center; gap: 5px; }
+  .cw-play-col > div:nth-child(1) > div > div:nth-child(2) { font-size: 15px !important; }
+
+  .cw-board-row {
+    gap: 5px !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+  .cw-highscores {
+    width: 84px !important;
+    font-size: 9.5px !important;
+    padding: 3px 2px !important;
+    border-width: 2px !important;
+  }
+  .cw-highscores .cw-hs-title { font-size: 10px !important; letter-spacing: 0.5px !important; padding: 2px 0 3px !important; }
+  .cw-highscores .cw-hs-row {
+    grid-template-columns: 9px minmax(0, 1fr) auto !important;
+    gap: 2px !important;
+    padding: 3px 2px !important;
+  }
+  .cw-highscores .cw-hs-row > span:nth-child(2) { letter-spacing: 0.3px !important; }
+  .cw-board-row canvas {
+    flex: 0 1 auto !important;
+    align-self: flex-start !important;
+    min-width: 0;
+    height: 100% !important;
+    width: auto !important;
+    aspect-ratio: 350 / 756 !important;
+    max-width: calc(100% - 89px) !important;
+    max-height: 100% !important;
+    margin: 0 auto 0 0 !important;
+  }
+  #clockwork-pinball-simulator .cw-play-col > .cw-flip-row > button.cw-flip-btn { min-height: 76px !important; font-size: 18px !important; font-weight: 800 !important; }
+
+  /* Start Game + Sound/New Game share the bottom row to free height for the cabinet */
+  .cw-play-col {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    column-gap: 6px !important;
+    row-gap: 4px !important;
+  }
+  .cw-play-col > div:nth-child(1) { grid-row: 1; grid-column: 1 / -1; }
+  .cw-play-col > .cw-board-row { grid-row: 2; grid-column: 1 / -1; }
+  .cw-play-col > .cw-flip-row { grid-row: 3; grid-column: 1 / -1; }
+  .cw-play-col > .cw-start-row,
+  .cw-play-col > .cw-util-row { display: contents !important; }
+  .cw-play-col > .cw-start-row > button { grid-row: 4; grid-column: 1; }
+  .cw-play-col > .cw-util-row > button:nth-child(1) { grid-row: 4; grid-column: 2; }
+  .cw-play-col > .cw-util-row > button:nth-child(2) { grid-row: 4; grid-column: 3; }
+  /* once Start Game is gone (round running / over) Sound + New Game split the row */
+  .cw-play-col:not(:has(> .cw-start-row)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cw-play-col:not(:has(> .cw-start-row)) > .cw-util-row > button:nth-child(1) { grid-column: 1; }
+  .cw-play-col:not(:has(> .cw-start-row)) > .cw-util-row > button:nth-child(2) { grid-column: 2; }
+  .cw-play-col > .cw-start-row > button,
+  .cw-play-col > .cw-util-row > button { min-height: 42px !important; font-size: 13px !important; }
+
+  /* New High Score initials prompt: own full-width row under the cabinet */
+  .cw-play-col:has(> .cw-hs-entry) { grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
+  .cw-play-col > .cw-hs-entry { grid-row: 3; grid-column: 1 / -1; }
+  .cw-play-col:has(> .cw-hs-entry) > .cw-flip-row { grid-row: 4; }
+  .cw-play-col:has(> .cw-hs-entry) > .cw-start-row > button,
+  .cw-play-col:has(> .cw-hs-entry) > .cw-util-row > button { grid-row: 5; }
+}
