@@ -74,3 +74,38 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 720px) {
   #clockwork-pinball-simulator button { white-space: normal !important; line-height: 1.15; }
 }
+
+/* High Score board: left side, outside the pinball playfield */
+.cw-board-row { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 12px; min-width: 0; }
+.cw-highscores { width: 176px; font-size: 15px; }
+.cw-hs-br { display: none; }
+#root .cw-hs-input, #root input.cw-hs-input {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+  font-size: 16px !important;
+}
+@media (min-width: 721px) {
+  .cw-board-row canvas { flex: 0 1 auto; min-width: 0; }
+}
+@media (max-width: 720px) {
+  .cw-board-row {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    gap: 6px !important;
+    align-items: stretch !important;
+  }
+  .cw-highscores { width: 96px; font-size: 10px; align-self: flex-start !important; }
+  .cw-hs-title { font-size: 11px; }
+  .cw-hs-br { display: inline; }
+  .cw-hs-row { padding: 4px 3px !important; }
+  .cw-board-row canvas {
+    flex: 0 1 auto !important;
+    min-width: 0;
+    max-width: calc(100% - 102px) !important;
+    max-height: 100% !important;
+  }
+  .cw-hs-entry { flex: 0 0 auto; padding: 4px 6px !important; gap: 4px !important; }
+  .cw-hs-entry button { min-height: 34px !important; font-size: 14px !important; }
+}
+.cw-board-row canvas { margin-left: 0 !important; margin-right: 0 !important; }
