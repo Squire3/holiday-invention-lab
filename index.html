@@ -1,6 +1,348 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>Glenn's Holiday Invention Lab</title><link rel="stylesheet" href="./phone.css?v=6"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#1a110b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clockwork Pinball"><link rel="apple-touch-icon" href="./icon-512.png"><link rel="icon" href="./icon-192.png"></head>
-<body><div id="root"></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pinball Garage</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#140e0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pinball Garage">
+<link rel="apple-touch-icon" href="./garage-icon-512.png">
+<link rel="icon" href="./garage-icon-192.png">
+<style>
+  :root { --bg: #140e0a; --brass: #d9a441; --brass-hi: #f6d27a; --cream: #f3e2b8; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background: var(--bg); color: var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  body {
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgba(217,164,65,0.16) 0%, rgba(217,164,65,0) 60%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 2px, rgba(0,0,0,0) 2px 46px),
+      linear-gradient(180deg, #241710 0%, #1a110b 40%, #120c08 100%);
+    background-attachment: fixed;
+  }
+  .garage {
+    width: 100%; max-width: 460px; margin: 0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  /* ---- Marquee ---- */
+  .marquee {
+    position: relative;
+    border-radius: 16px;
+    padding: 16px 14px 12px;
+    text-align: center;
+    background:
+      radial-gradient(80% 120% at 50% 0%, rgba(246,210,122,0.18), rgba(0,0,0,0) 70%),
+      linear-gradient(180deg, #3a2416 0%, #26160c 55%, #1b0f08 100%);
+    border: 3px solid #8a6230;
+    box-shadow: inset 0 0 0 2px #e2b96a, inset 0 0 0 4px #3a2416, inset 0 0 22px rgba(0,0,0,0.7), 0 6px 18px rgba(0,0,0,0.55);
+  }
+  .bulbs { display: flex; justify-content: space-between; padding: 0 4px; }
+  .bulbs i {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6d6 0%, #ffd36b 35%, #e09a2a 70%, #8a5410 100%);
+    box-shadow: 0 0 6px 2px rgba(255, 196, 90, 0.75), 0 0 14px 4px rgba(255, 160, 50, 0.35);
+    animation: twinkle 1.8s ease-in-out infinite;
+  }
+  .bulbs i:nth-child(3n) { animation-delay: .6s; }
+  .bulbs i:nth-child(3n+1) { animation-delay: 1.2s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .bulbs i { animation: none; } }
+  h1.logo {
+    margin: 8px 0 2px;
+    font-size: 38px; line-height: 1.05; letter-spacing: 3px; font-weight: 900;
+    font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+    background: linear-gradient(180deg, #fff1c2 0%, #f6d27a 35%, #d9a441 60%, #9c6a22 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 0 #3a1f08) drop-shadow(0 0 10px rgba(246, 190, 90, 0.45));
+  }
+  .tagline {
+    margin: 4px 0 6px; font-size: 13px; letter-spacing: 2.2px; text-transform: uppercase;
+    color: #d8bd8a;
+  }
+  .marquee .bulbs.bottom { margin-top: 2px; }
+
+  .pick {
+    text-align: center; font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: #b89a66; margin: -2px 0 -4px;
+  }
+
+  /* ---- Cabinet cards ---- */
+  .cab {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    border-radius: 16px; overflow: hidden;
+    padding: 12px;
+    transition: transform .08s ease;
+  }
+  .cab:active { transform: scale(0.985); }
+  .cab-top { display: flex; gap: 12px; align-items: center; }
+  .badge {
+    flex: 0 0 auto; width: 84px; height: 84px; border-radius: 14px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .badge img, .badge svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .cab-info { flex: 1 1 auto; min-width: 0; }
+  .bay {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    opacity: .85;
+  }
+  .cab h2 {
+    margin: 1px 0 6px; font-size: 23px; line-height: 1.1; font-weight: 800; letter-spacing: .5px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tags span {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .2px;
+    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .cab-bottom {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 10px;
+  }
+  .score {
+    min-width: 0; display: flex; flex-direction: column; line-height: 1.1;
+  }
+  .score .lbl {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; opacity: .8;
+  }
+  .score .val {
+    font-family: "Courier New", ui-monospace, monospace; font-weight: 700;
+    font-size: 22px; letter-spacing: 1px; font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .score .who { font-size: 12px; opacity: .85; margin-left: 4px; font-family: Georgia, serif; letter-spacing: 1px; }
+  .play {
+    flex: 0 0 auto;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px; letter-spacing: 1.5px; font-weight: 900;
+    padding: 12px 18px; border-radius: 12px; min-height: 46px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* Clockwork: brass & walnut */
+  .cab.clockwork {
+    background:
+      repeating-linear-gradient(92deg, rgba(0,0,0,0.10) 0 3px, rgba(255,255,255,0.025) 3px 7px, rgba(0,0,0,0) 7px 18px),
+      linear-gradient(160deg, #5a3418 0%, #3b2010 50%, #241208 100%);
+    border: 2px solid #b8863b;
+    box-shadow: inset 0 0 0 1px #e2b96a, inset 0 0 26px rgba(0,0,0,0.55), 0 5px 14px rgba(0,0,0,0.5);
+    color: var(--cream);
+  }
+  .cab.clockwork .badge { border: 2px solid #e2b96a; box-shadow: 0 0 12px rgba(246, 200, 110, 0.35), 0 3px 6px rgba(0,0,0,.5); }
+  .cab.clockwork .bay { color: #f6d27a; }
+  .cab.clockwork h2 { color: #ffe6a6; text-shadow: 0 2px 0 #2a1406, 0 0 12px rgba(246, 200, 110, .35); }
+  .cab.clockwork .tags span { background: rgba(0,0,0,.35); border: 1px solid rgba(226,185,106,.55); color: #f3e2b8; }
+  .cab.clockwork .score .val { color: #ffb347; text-shadow: 0 0 6px rgba(255, 140, 40, .85), 0 0 14px rgba(255, 110, 20, .5); }
+  .cab.clockwork .play {
+    color: #2a1606;
+    background: linear-gradient(180deg, #ffe6a0 0%, #f0bf55 45%, #c8902f 100%);
+    border: 1px solid #fff0c4;
+    box-shadow: inset 0 -2px 0 rgba(120,70,10,.5), 0 3px 0 #6e4712, 0 0 14px rgba(246, 200, 110, .35);
+  }
+
+  /* Gauntlet: dark steel, crimson & gold */
+  .cab.gauntlet {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, rgba(0,0,0,0) 1px 4px),
+      linear-gradient(160deg, #2c2f36 0%, #1b1d23 50%, #101116 100%);
+    border: 2px solid #8e8f98;
+    box-shadow: inset 0 0 0 1px #c9a24a, inset 0 0 26px rgba(0,0,0,0.65), 0 5px 14px rgba(0,0,0,0.55);
+    color: #ece7dc;
+  }
+  .cab.gauntlet .badge {
+    border: 2px solid #c9a24a;
+    background: radial-gradient(circle at 50% 40%, #2a1a22 0%, #12131a 70%);
+    box-shadow: 0 0 12px rgba(200, 40, 60, 0.35), 0 3px 6px rgba(0,0,0,.5);
+  }
+  .cab.gauntlet .bay { color: #e8c46a; }
+  .cab.gauntlet h2 {
+    color: #f2d27a; letter-spacing: 1px;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-size: 21px;
+    text-shadow: 0 2px 0 #3a0a10, 0 0 12px rgba(220, 50, 70, .35);
+  }
+  .cab.gauntlet .tags span { background: rgba(140, 20, 36, .45); border: 1px solid rgba(214, 70, 90, .6); color: #f6dde0; }
+  .cab.gauntlet .score .val { color: #ffcf5a; text-shadow: 0 0 6px rgba(255, 180, 50, .7); }
+  .cab.gauntlet .play {
+    color: #ffe7a8;
+    background: linear-gradient(180deg, #d8324a 0%, #a3162c 50%, #6e0c1c 100%);
+    border: 1px solid #e8c46a;
+    box-shadow: inset 0 -2px 0 rgba(40,0,6,.55), 0 3px 0 #3e0710, 0 0 14px rgba(210, 40, 64, .4);
+    text-shadow: 0 1px 0 rgba(0,0,0,.6);
+  }
+
+  /* Bay 3: blueprint under construction */
+  .bay3 {
+    position: relative; border-radius: 16px;
+    padding: 14px 12px;
+    border: 2px dashed rgba(217, 164, 65, 0.6);
+    background:
+      linear-gradient(rgba(120, 170, 220, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(90deg, rgba(120, 170, 220, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(160deg, #14202c 0%, #101820 60%, #0c1218 100%);
+    color: #cfe0ee;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .bay3 .bp-icon {
+    flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px;
+    border: 1.5px dashed rgba(217, 164, 65, 0.55);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bay3 .bay { color: #e2b96a; }
+  .bay3 h2 { margin: 2px 0 3px; font-size: 19px; color: #e8eef5; font-weight: 700; letter-spacing: .5px; }
+  .bay3 p { margin: 0; font-size: 12.5px; color: #9fb6c9; font-style: italic; }
+  .bay3 .soon {
+    position: absolute; top: 10px; right: 10px;
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 7px; border-radius: 6px;
+    color: #1a110b; background: linear-gradient(180deg, #f6d27a, #c8902f);
+    transform: rotate(3deg);
+  }
+
+  footer.foot {
+    text-align: center; font-size: 11px; letter-spacing: 1.5px; color: #8a7350;
+    text-transform: uppercase; padding-top: 2px;
+  }
+
+  @media (max-height: 760px) {
+    .garage { gap: 9px; }
+    .badge { width: 72px; height: 72px; }
+    h1.logo { font-size: 34px; }
+  }
+  @media (max-width: 350px) {
+    h1.logo { font-size: 31px; letter-spacing: 2px; }
+    .cab h2 { font-size: 20px; }
+    .badge { width: 70px; height: 70px; }
+    .play { padding: 11px 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<main class="garage">
+  <header class="marquee">
+    <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1 class="logo">PINBALL GARAGE</h1>
+    <p class="tagline">Custom Workshop Pinball Collection</p>
+    <div class="bulbs bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="pick">Pick a table</div>
+
+  <a class="cab clockwork" href="./clockwork/" aria-label="Play Clockwork Pinball">
+    <div class="cab-top">
+      <div class="badge"><img src="./icon-512.png" alt="" draggable="false"></div>
+      <div class="cab-info">
+        <div class="bay">Cabinet 1</div>
+        <h2>Clockwork Pinball</h2>
+        <div class="tags"><span>3 Clocktower Floors</span><span>13-Ball Loop</span><span>Midnight Mode</span></div>
+      </div>
+    </div>
+    <div class="cab-bottom">
+      <div class="score">
+        <span class="lbl">High Score</span>
+        <span class="val"><span id="cw-best">---</span><span class="who" id="cw-who"></span></span>
+      </div>
+      <span class="play">PLAY TABLE &#9654;</span>
+    </div>
+  </a>
+
+  <a class="cab gauntlet" href="./gauntlet/" aria-label="Play The Gauntlet">
+    <div class="cab-top">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="chrome" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#d9dde3"/>
+              <stop offset="70%" stop-color="#8b909a"/>
+              <stop offset="100%" stop-color="#3d414a"/>
+            </radialGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe6a0"/>
+              <stop offset="100%" stop-color="#b8862f"/>
+            </linearGradient>
+            <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4a4e58"/>
+              <stop offset="100%" stop-color="#1c1e24"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="94" height="94" rx="12" fill="#0f1117" stroke="#3a3d46" stroke-width="1.5"/>
+          <!-- outer rails -->
+          <path d="M14 60 V30 Q14 14 30 14 H70 Q86 14 86 30 V60" fill="none" stroke="#9aa0aa" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 58 V32 Q20 20 32 20 H68 Q80 20 80 32 V58" fill="none" stroke="#5d626c" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- chevron runway -->
+          <rect x="40" y="24" width="20" height="66" rx="3" fill="#2a0f16" stroke="#7a1a2a" stroke-width="1"/>
+          <path d="M44 40 L50 46 L56 40" fill="none" stroke="#d8324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 54 L50 60 L56 54" fill="none" stroke="#d8324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 68 L50 74 L56 68" fill="none" stroke="#d8324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- center cannon -->
+          <path d="M41 16 H59 L56 27 H44 Z" fill="url(#steel)" stroke="url(#gold)" stroke-width="1.6" stroke-linejoin="round"/>
+          <rect x="45" y="26" width="10" height="3" rx="1" fill="#e8c46a"/>
+          <!-- side bumpers -->
+          <circle cx="29" cy="40" r="6" fill="#b3202f" stroke="#f2d27a" stroke-width="1.4"/>
+          <circle cx="27.5" cy="38.5" r="1.8" fill="#ff8a96" opacity=".8"/>
+          <circle cx="71" cy="40" r="6" fill="#b3202f" stroke="#f2d27a" stroke-width="1.4"/>
+          <circle cx="69.5" cy="38.5" r="1.8" fill="#ff8a96" opacity=".8"/>
+          <!-- slingshots -->
+          <path d="M22 80 L34 86 L24 68 Z" fill="#8e1a2b" stroke="#c9a24a" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M78 80 L66 86 L76 68 Z" fill="#8e1a2b" stroke="#c9a24a" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- chrome balls -->
+          <circle cx="50" cy="34" r="4.2" fill="url(#chrome)" stroke="#2a2d34" stroke-width=".6"/>
+          <circle cx="30" cy="56" r="4.6" fill="url(#chrome)" stroke="#2a2d34" stroke-width=".6"/>
+          <circle cx="70" cy="58" r="4.6" fill="url(#chrome)" stroke="#2a2d34" stroke-width=".6"/>
+        </svg>
+      </div>
+      <div class="cab-info">
+        <div class="bay">Cabinet 2</div>
+        <h2>THE GAUNTLET</h2>
+        <div class="tags"><span>Center Cannon</span><span>Free-Ball Interception</span><span>6-Ball Multiball</span></div>
+      </div>
+    </div>
+    <div class="cab-bottom">
+      <div class="score">
+        <span class="lbl">Best Score</span>
+        <span class="val" id="g-best">---</span>
+      </div>
+      <span class="play">PLAY TABLE &#9654;</span>
+    </div>
+  </a>
+
+  <section class="bay3" aria-label="Bay 3, next custom table, coming soon">
+    <div class="bp-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="6" width="24" height="52" rx="8" fill="none" stroke="#9fc0dc" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle cx="32" cy="18" r="5" fill="none" stroke="#e2b96a" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <circle cx="32" cy="32" r="5" fill="none" stroke="#e2b96a" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <path d="M25 48 L29 42 M39 48 L35 42" stroke="#9fc0dc" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8 56 L16 48 M48 56 L56 48" stroke="#e2b96a" stroke-width="1.2" opacity=".6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="bay">Bay 3 &middot; Next Custom Table</div>
+      <h2>Under Construction</h2>
+      <p>Blueprint on the bench. Coming soon.</p>
+    </div>
+    <span class="soon">Coming Soon</span>
+  </section>
+
+  <footer class="foot">Hand-built tables &middot; Tap a cabinet to play</footer>
+</main>
+
 <script>
 document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 document.addEventListener("selectstart", function (e) {
@@ -8,8 +350,50 @@ document.addEventListener("selectstart", function (e) {
   if (tag !== "INPUT" && tag !== "TEXTAREA") e.preventDefault();
 });
 document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+
+(function () {
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function readClockwork() {
+    try {
+      var raw = window.localStorage.getItem("clockwork_pinball_high_scores_v1");
+      if (!raw) return null;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return null;
+      var best = null;
+      for (var i = 0; i < arr.length; i++) {
+        var e = arr[i];
+        if (e && typeof e.score === "number" && isFinite(e.score) && e.score > 0 && (!best || e.score > best.score)) best = e;
+      }
+      return best;
+    } catch (err) { return null; }
+  }
+  function readGauntlet() {
+    try {
+      var raw = window.localStorage.getItem("gauntlet_pinball_best_v1");
+      var n = raw ? parseInt(raw, 10) : 0;
+      return isFinite(n) && n > 0 ? n : 0;
+    } catch (err) { return 0; }
+  }
+  function refresh() {
+    var cw = readClockwork();
+    var cwBest = document.getElementById("cw-best");
+    var cwWho = document.getElementById("cw-who");
+    if (cw) {
+      cwBest.textContent = fmt(cw.score);
+      var ini = String(cw.initials || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 3);
+      cwWho.textContent = ini ? ini : "";
+    } else {
+      cwBest.textContent = "---";
+      cwWho.textContent = "";
+    }
+    var g = readGauntlet();
+    document.getElementById("g-best").textContent = g > 0 ? fmt(g) : "---";
+  }
+  refresh();
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("storage", refresh);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+})();
 </script>
-<script type="module">
-import { mountCanvas } from "./canvas-runtime-grok.esm.js";
-await mountCanvas(new URL("./page.js?v=21", location.href).href);
-</script></body></html>
+</body>
+</html>
