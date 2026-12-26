@@ -200,3 +200,17 @@ button { -webkit-tap-highlight-color: transparent; }
   .cw-play-col:has(> .cw-hs-entry) > .cw-start-row > button,
   .cw-play-col:has(> .cw-hs-entry) > .cw-util-row > button { grid-row: 5; }
 }
+
+/* ---- App Store upgrade (v21): Clocktower floor selector under the left high score board ---- */
+.cw-left-col { width: 176px; }
+.cw-left-col .cw-highscores { width: 100% !important; }
+@media (max-width: 720px) {
+  .cw-left-col { width: 84px !important; }
+  .cw-floors { padding: 3px 2px !important; }
+  .cw-floor-btn { padding: 4px 3px !important; min-height: 22px; }
+}
+@media (min-width: 721px) {
+  .cw-floor-name, .cw-floor-btn span { font-size: 13px !important; }
+  .cw-floors-title { font-size: 13px !important; }
+  .cw-floor-btn { padding: 6px 8px !important; }
+}
