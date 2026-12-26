@@ -334,3 +334,8 @@ html, body { background: radial-gradient(ellipse at 50% 25%, #191d2b 0%, #090b12
   user-select: none !important;
   -webkit-touch-callout: none !important;
 }
+
+/* iOS Safari 3D: prefixed perspective/transform alongside the inline standard properties; keep 3D unflattened */
+.cw-cab3d, .g-cab3d-stage { -webkit-perspective: 680px; perspective: 680px; -webkit-perspective-origin: 50% 50%; perspective-origin: 50% 50%; overflow: visible !important; }
+.cw-cab3d-tilt, .g-cab3d-tilt { -webkit-transform: rotateX(22deg) scale(1.06); transform: rotateX(22deg) scale(1.06); -webkit-transform-origin: 50% 72%; transform-origin: 50% 72%; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; overflow: visible !important; }
+.cw-board-row, .cw-play-col, .g-arcade-area { overflow: visible !important; }
