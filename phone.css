@@ -239,7 +239,7 @@ html, body, canvas, button {
 .cw-cab3d-tilt { will-change: transform; }
 @media (max-width: 720px) {
   .cw-board-row .cw-cab3d { flex: 1 1 auto !important; min-width: 0; justify-content: flex-start !important; }
-  .cw-board-row .cw-cab3d canvas {
+  #clockwork-pinball-simulator .cw-board-row .cw-cab3d canvas {
     height: 100% !important;
     width: auto !important;
     aspect-ratio: 350 / 756 !important;
@@ -248,4 +248,89 @@ html, body, canvas, button {
     margin: 0 !important;
   }
   .cw-board-row { overflow: visible; }
+}
+
+/* ================= Arcade 3D (v25): dark arcade room, Williams backbox + amber DMD, dramatic cabinet tilt ================= */
+@keyframes arcBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+html, body { background: radial-gradient(ellipse at 50% 25%, #191d2b 0%, #090b12 65%, #040508 100%) !important; background-color: #040508 !important; }
+#root, #root > div { background: transparent !important; }
+@media (max-width: 720px) {
+  html, body { overflow: hidden !important; height: 100dvh; }
+  body:has(#clockwork-pinball-simulator) #root > div { padding: calc(4px + env(safe-area-inset-top)) 0 calc(2px + env(safe-area-inset-bottom)) 0 !important; }
+  /* zero webpage chrome */
+  body:has(#clockwork-pinball-simulator) #root > div > h1 { display: none !important; }
+  /* tabs removed: only hide a leftover tab strip, never the game container */
+  body:has(#clockwork-pinball-simulator) #root > div > div:nth-of-type(1):not(:has(#clockwork-pinball-simulator)) { display: none !important; }
+  body:has(#clockwork-pinball-simulator) #root > div > div:nth-of-type(2) { margin-top: 0 !important; }
+  a.pg-garage-back { display: none !important; }
+  .cw-play-col > .cw-hud-row { display: none !important; }
+  .cw-board-row .cw-left-col { display: none !important; }
+  .cw-play-col > .cw-start-row, .cw-play-col > .cw-util-row { display: none !important; }
+
+  .cw-play-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    align-items: stretch !important;
+  }
+  .cw-play-col > .arc-backbox { flex: 0 0 auto; }
+  .cw-play-col > .cw-board-row {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    overflow: visible !important;
+    margin-top: 0 !important;
+  }
+  .cw-board-row .cw-cab3d {
+    flex: 0 0 auto !important;
+    width: fit-content !important;
+    margin: 0 auto !important;
+    justify-content: center !important;
+    align-self: flex-start !important;
+    margin-top: -62px !important;
+  }
+  .cw-board-row .cw-cab3d .cw-cab3d-tilt { width: fit-content; }
+  #clockwork-pinball-simulator .cw-board-row .cw-cab3d canvas {
+    height: auto !important;
+    width: min(69.2vw, 294px) !important;
+    aspect-ratio: 350 / 756 !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+  }
+}
+.cw-drawer .cw-highscores, .cw-drawer .cw-floors { width: 100% !important; font-size: 15px !important; }
+.cw-drawer .cw-hs-br { display: none !important; }
+.cw-drawer .cw-floor-btn { min-height: 40px !important; font-size: 15px !important; padding: 8px 10px !important; }
+.cw-drawer .cw-floor-btn span { font-size: 15px !important; }
+.cw-drawer .cw-gauntlet-sub { font-size: 11px !important; }
+.cw-drawer .cw-hs-row { padding: 5px 6px !important; }
+/* Arcade 3D: undo legacy HUD-row rules that matched the backbox (it is now the play column's first child) */
+@media (max-width: 720px) {
+  .cw-play-col > .arc-backbox > div { align-items: stretch !important; padding: 0 !important; }
+  .cw-play-col > .arc-backbox > .arc-util { display: flex !important; justify-content: stretch !important; padding: 3px 8px 0 !important; }
+  .cw-play-col > .arc-backbox div.arc-dmd { font-size: 13px !important; align-self: stretch !important; }
+  .cw-play-col > .arc-backbox .arc-btn { font-size: 10.5px !important; padding: 0 3px !important; }
+}
+/* Arcade 3D: the canvas runtime repaints inline backgrounds it reads as "base" to near-white; keep the DMD glass black */
+.arc-backbox .arc-dmd, .arc-backbox .arc-dmd[data-grok-adapt-bg] { background: #050302 !important; background-color: #050302 !important; }
+.arc-slot[data-grok-adapt-bg] { background-color: #050506 !important; }
+/* Arcade 3D: the drawer overlay became a sibling, so hide the desktop side panel by class instead of nth-child */
+@media (max-width: 720px) {
+  .cw-side-panel { display: none !important; }
+  .cw-drawer-backdrop { display: flex !important; }
+}
+@media (max-width: 720px) {
+  #clockwork-pinball-simulator .cw-drawer-backdrop { display: flex !important; }
+}
+#clockwork-pinball-simulator .cw-drawer-backdrop[data-grok-adapt-bg] { background-color: rgba(2, 3, 6, 0.78) !important; }
+#clockwork-pinball-simulator div.cw-drawer-backdrop.cw-drawer-backdrop { display: flex !important; }
+/* iPhone fixes: no stray tabs; playfield + 3D cabinet never surrender touches to iOS Safari */
+.cw-board-row, .cw-board-row .cw-cab3d, .cw-board-row .cw-cab3d-tilt, .cw-board-row canvas {
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
 }
