@@ -233,3 +233,19 @@ html, body, canvas, button {
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+/* ---- 3D cabinet (v24): tilted playfield sits inside a perspective viewport; cabinet hardware may extend past the canvas ---- */
+.cw-cab3d { overflow: visible; }
+.cw-cab3d-tilt { will-change: transform; }
+@media (max-width: 720px) {
+  .cw-board-row .cw-cab3d { flex: 1 1 auto !important; min-width: 0; justify-content: flex-start !important; }
+  .cw-board-row .cw-cab3d canvas {
+    height: 100% !important;
+    width: auto !important;
+    aspect-ratio: 350 / 756 !important;
+    max-width: calc(100vw - 124px) !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+  }
+  .cw-board-row { overflow: visible; }
+}
