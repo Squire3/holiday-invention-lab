@@ -244,6 +244,36 @@
     transform: rotate(3deg);
   }
 
+
+  /* Bay 4: The Deaf Genie: royal purple, turquoise & gold */
+  .cab.genie {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(64, 224, 208, 0.18), transparent 48%),
+      linear-gradient(160deg, #3a1a62 0%, #241044 52%, #140a2a 100%);
+    border: 2px solid #d4a84a;
+    box-shadow: inset 0 0 0 1px #f8df96, inset 0 0 26px rgba(0,0,0,0.65), 0 5px 14px rgba(0,0,0,0.55);
+    color: #f6efdc;
+  }
+  .cab.genie .badge {
+    border: 2px solid #f0cb72;
+    background: #1a0c30;
+    box-shadow: 0 0 14px rgba(64, 224, 208, 0.45), 0 3px 6px rgba(0,0,0,.55);
+  }
+  .cab.genie .bay { color: #5ff0e0; }
+  .cab.genie h2 {
+    color: #ffe9a8; letter-spacing: .8px;
+    font-family: Georgia, "Times New Roman", serif; font-size: 21px;
+    text-shadow: 0 2px 0 #1c0a36, 0 0 12px rgba(64, 224, 208, .45);
+  }
+  .cab.genie .tags span { background: rgba(30, 140, 135, .38); border: 1px solid rgba(95, 240, 224, .55); color: #dcfffa; }
+  .cab.genie .score .val { color: #5ff0e0; text-shadow: 0 0 7px rgba(64, 224, 208, .75); }
+  .cab.genie .play {
+    color: #1c0a36;
+    background: linear-gradient(180deg, #fff2b3 0%, #f0c24d 50%, #c48822 100%);
+    border: 1px solid #fff8d6;
+    box-shadow: inset 0 -2px 0 rgba(90,50,5,.5), 0 3px 0 #5c3a0d, 0 0 14px rgba(255, 215, 95, .45);
+  }
+
   footer.foot {
     text-align: center; font-size: 11px; letter-spacing: 1.5px; color: #8a7350;
     text-transform: uppercase; padding-top: 2px;
@@ -370,6 +400,24 @@
     </div>
   </a>
 
+  <a class="cab genie" href="./genie/?v=1" aria-label="Play The Deaf Genie">
+    <div class="cab-top">
+      <div class="badge"><img src="./genie/backglass.jpg" alt="" draggable="false"></div>
+      <div class="cab-info">
+        <div class="bay">Cabinet 4</div>
+        <h2>THE DEAF GENIE</h2>
+        <div class="tags"><span>Misheard Wishes</span><span>Duck Multiball</span><span>12-Inch Pianist</span></div>
+      </div>
+    </div>
+    <div class="cab-bottom">
+      <div class="score">
+        <span class="lbl">Best Score</span>
+        <span class="val" id="dg-best">---</span>
+      </div>
+      <span class="play">PLAY TABLE &#9654;</span>
+    </div>
+  </a>
+
   <footer class="foot">Hand-built tables &middot; Tap a cabinet to play</footer>
 </main>
 
@@ -404,6 +452,13 @@ document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
       return isFinite(n) && n > 0 ? n : 0;
     } catch (err) { return 0; }
   }
+  function readGenie() {
+    try {
+      var raw = window.localStorage.getItem("deaf_genie_pinball_best_v1");
+      var n = raw ? parseInt(raw, 10) : 0;
+      return isFinite(n) && n > 0 ? n : 0;
+    } catch (err) { return 0; }
+  }
   function readGauntlet() {
     try {
       var raw = window.localStorage.getItem("gauntlet_pinball_best_v1");
@@ -428,6 +483,9 @@ document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
     var w = readWrath();
     var wEl = document.getElementById("w-best");
     if (wEl) wEl.textContent = w > 0 ? fmt(w) : "---";
+    var dg = readGenie();
+    var dgEl = document.getElementById("dg-best");
+    if (dgEl) dgEl.textContent = dg > 0 ? fmt(dg) : "---";
   }
   refresh();
   window.addEventListener("pageshow", refresh);
