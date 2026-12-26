@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>Clockwork Pinball</title><link rel="stylesheet" href="../phone.css?v=6"><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#1a110b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clockwork Pinball"><link rel="apple-touch-icon" href="../icon-512.png"><link rel="icon" href="../icon-192.png">
+<style>
+/* Tiny back-to-lobby pill, floats in the empty right end of the title row (no layout change) */
+a.pg-garage-back{position:fixed;z-index:50;top:calc(1px + env(safe-area-inset-top));right:5px;display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 9px;border-radius:999px;font:700 12px/1 Georgia,"Times New Roman",serif;letter-spacing:.4px;text-decoration:none;white-space:nowrap;color:#2a1606;background:linear-gradient(180deg,#ffe6a0 0%,#f0bf55 50%,#c8902f 100%);border:1px solid #8a5a1c;box-shadow:inset 0 0 0 1px #fff0c4,0 1px 3px rgba(0,0,0,.35);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a.pg-garage-back:active{filter:brightness(.92)}
+</style></head>
+<body><a class="pg-garage-back" href="../" aria-label="Back to Pinball Garage">&#8592; Garage</a><div id="root"></div>
+<script>
+document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+document.addEventListener("selectstart", function (e) {
+  var tag = e.target && e.target.tagName;
+  if (tag !== "INPUT" && tag !== "TEXTAREA") e.preventDefault();
+});
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+</script>
+<script type="module">
+import { mountCanvas } from "../canvas-runtime-grok.esm.js";
+await mountCanvas(new URL("../page.js?v=22", location.href).href);
+</script></body></html>
